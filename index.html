@@ -150,7 +150,41 @@
 
         <section class="view" id="view-market"><div class="page-heading"><div><p class="eyebrow">ÉCHANGE ENTRE ÉTUDIANTS</p><h1>Marché étudiant</h1><p class="muted">Trouve du matériel, des livres et des services dans ta communauté.</p></div><button class="primary-button" data-demo-alert="La publication d’une annonce sera disponible dans la prochaine version.">＋ <span>Déposer une annonce</span></button></div><div class="market-grid"><article class="market-card"><div class="product-visual book-visual">LIVRES</div><div class="market-info"><span class="pill">Livre</span><h3>Introduction à l’algorithmique</h3><p>Bon état · Disponible</p><div class="market-bottom"><strong>25 $</strong><button class="outline-button contact-seller">Contacter</button></div></div></article><article class="market-card"><div class="product-visual laptop-visual">MATÉRIEL</div><div class="market-info"><span class="pill">Électronique</span><h3>Clavier sans fil</h3><p>Très bon état · Disponible</p><div class="market-bottom"><strong>12 $</strong><button class="outline-button contact-seller">Contacter</button></div></div></article><article class="market-card"><div class="product-visual notes-visual">RESSOURCES</div><div class="market-info"><span class="pill">Ressource</span><h3>Fiches de comptabilité</h3><p>PDF · Partage étudiant</p><div class="market-bottom"><strong>Gratuit</strong><button class="outline-button contact-seller">Contacter</button></div></div></article></div></section>
 
-        <section class="view" id="view-messages"><div class="page-heading"><div><p class="eyebrow">ÉCHANGES PRIVÉS</p><h1>Messages</h1><p class="muted">Garde le contact avec ta communauté.</p></div></div><div class="chat-layout"><div class="chat-list"><div class="chat-list-title">Conversations <span>2</span></div><button class="chat-person selected" data-chat="Marie Kanku"><span class="avatar avatar-purple">MK</span><span class="chat-person-copy"><strong>Marie Kanku</strong><small>Tu peux m’envoyer les exercices.</small></span><time>10:42</time></button><button class="chat-person" data-chat="Patrick Kasongo"><span class="avatar avatar-orange">PK</span><span class="chat-person-copy"><strong>Patrick Kasongo</strong><small>Merci pour le partage !</small></span><time>Hier</time></button></div><div class="chat-window"><div class="chat-header"><span class="avatar avatar-purple" id="chat-avatar">MK</span><div><strong id="chat-name">Marie Kanku</strong><small>Conversation de démonstration</small></div></div><div class="chat-messages" id="chat-messages"><div class="message received">Salut John ! Tu avances sur le groupe de révision ?<small>10:35</small></div><div class="message sent">Oui, je prépare une petite organisation pour cette semaine.<small>10:39</small></div><div class="message received">Tu peux m’envoyer les exercices.<small>10:42</small></div></div><form class="chat-compose" id="chat-form"><input id="chat-input" placeholder="Écrire un message…" autocomplete="off"><button class="primary-button" aria-label="Envoyer">→</button></form></div></div></section>
+        <section class="view messages-view" id="view-messages">
+          <div class="page-heading messages-heading"><div><p class="eyebrow">RESTER EN CONTACT</p><h1>Messages</h1><p class="muted">Tes conversations avec la communauté.</p></div><button class="icon-button" id="new-message" aria-label="Nouvelle conversation">＋</button></div>
+          <div class="messenger-shell">
+            <aside class="conversation-panel" id="conversation-panel">
+              <div class="conversation-tools"><label class="conversation-search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="conversation-search" placeholder="Rechercher une conversation…" aria-label="Rechercher une conversation"></label></div>
+              <div class="conversation-list" id="conversation-list">
+                <button class="conversation-item active" data-chat="Marie Kanku"><span class="avatar avatar-purple">MK</span><span class="conversation-copy"><strong>Marie Kanku</strong><small>Tu peux m’envoyer les exercices.</small></span><span class="conversation-meta"><time>10:42</time><i class="unread-dot"></i></span></button>
+                <button class="conversation-item" data-chat="Patrick Kasongo"><span class="avatar avatar-orange">PK</span><span class="conversation-copy"><strong>Patrick Kasongo</strong><small>Merci pour le partage !</small></span><span class="conversation-meta"><time>Hier</time></span></button>
+                <button class="conversation-item" data-chat="Amina Nsimba"><span class="avatar avatar-green">AN</span><span class="conversation-copy"><strong>Amina Nsimba</strong><small>On se retrouve à la bibliothèque ?</small></span><span class="conversation-meta"><time>Lun.</time></span></button>
+              </div>
+              <p class="conversation-note">Les échanges de cette démo sont temporaires.</p>
+            </aside>
+            <section class="conversation-thread" id="conversation-thread" aria-label="Conversation">
+              <header class="thread-header">
+                <button class="thread-back" id="thread-back" aria-label="Retour aux conversations">‹</button>
+                <span class="avatar avatar-purple" id="chat-avatar">MK</span>
+                <div class="thread-contact"><strong id="chat-name">Marie Kanku</strong><small><i class="online-dot"></i> En ligne pour la démo</small></div>
+                <button class="thread-action" aria-label="Informations sur le contact" id="thread-info">ⓘ</button>
+              </header>
+              <div class="thread-date"><span>Aujourd’hui</span></div>
+              <div class="chat-messages" id="chat-messages" aria-live="polite">
+                <div class="message received"><span>Salut John ! Tu avances sur le groupe de révision ?</span><small>10:35</small></div>
+                <div class="message sent"><span>Oui, je prépare une petite organisation pour cette semaine.</span><small>10:39 <b class="message-check">✓✓</b></small></div>
+                <div class="unread-divider"><span>1 message non lu</span></div>
+                <div class="message received"><span>Tu peux m’envoyer les exercices.</span><small>10:42</small></div>
+              </div>
+              <form class="chat-compose" id="chat-form">
+                <button type="button" class="compose-attach" id="compose-attach" aria-label="Joindre un fichier">＋</button>
+                <input id="chat-input" placeholder="Écrire un message" autocomplete="off" aria-label="Écrire un message">
+                <button type="button" class="compose-emoji" id="compose-emoji" aria-label="Ajouter un emoji">☺</button>
+                <button class="compose-send" aria-label="Envoyer le message"><svg viewBox="0 0 24 24"><path d="m3 20 18-8L3 4l2 7 9 1-9 1z"/></svg></button>
+              </form>
+            </section>
+          </div>
+        </section>
 
         <section class="view" id="view-profile"><div class="page-heading"><div><p class="eyebrow">TON ESPACE</p><h1>Mon profil</h1><p class="muted">Présente-toi à la communauté étudiante.</p></div><button class="outline-button" data-demo-alert="La modification du profil sera disponible dans la prochaine version.">Modifier le profil</button></div><div class="profile-card"><div class="profile-cover"></div><div class="profile-body"><span class="avatar avatar-blue profile-avatar">JA</span><h2>John Anchiza</h2><p class="muted">Étudiant · Développeur web en formation</p><p>Passionné par la technologie, la résolution de problèmes et la création de produits utiles.</p><div class="profile-stats"><span><strong>12</strong> connexions</span><span><strong>4</strong> publications</span><span><strong>2</strong> groupes</span></div></div></div></section>
         <footer class="site-footer">Comekonekt · Prototype de démonstration · <a href="privacy.html">Confidentialité</a></footer>
