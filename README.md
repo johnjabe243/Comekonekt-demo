@@ -2,28 +2,32 @@
 
 Prototype front-end responsive du réseau étudiant Comekonekt.
 
-## Aperçu
-- Accueil et fil d’actualité
-- Explorer : étudiants, communautés et tutorat
+## Parcours disponibles
+- Accueil et fil de communauté
+- Explorer : étudiants, groupes et tutorat
 - Marché étudiant
-- Messages
-- Profil accessible depuis l’avatar de l’en-tête
-- Recherche ouverte depuis une icône dans l’en-tête
+- Messages : liste de conversations et vue de discussion
+- Profil accessible depuis l’avatar
 
-## Navigation
-La navigation principale comporte quatre destinations : **Accueil**, **Explorer**, **Marché** et **Messages**. Le profil est accessible à partir de l’avatar, tandis que le tutorat est regroupé dans Explorer.
+## Expérience de messagerie
+La démonstration utilise une typographie système (Roboto sur la plupart des appareils Android, police native équivalente sur les autres plateformes), des transitions courtes, une ouverture de conversation adaptée au mobile, des bulles entrantes/sortantes, des heures, des indicateurs de lecture et une zone de composition fixe.
+
+L’interface de conversation adopte un thème sombre distinct du reste de l’application, avec une palette propre à Comekonekt. Les animations respectent le réglage système de réduction des mouvements.
+
+## Navigation principale
+Quatre destinations : **Accueil**, **Explorer**, **Marché** et **Messages**. Le profil est accessible depuis l’avatar. Le tutorat est regroupé dans Explorer.
 
 ## Technologies
 - HTML5
 - CSS3
 - JavaScript natif (ES6+)
-- Google Fonts (Inter)
+- Polices système, sans chargement de police web externe
 
 ## Lancer localement
 Ouvrir `index.html` dans un navigateur. Aucun processus de compilation n’est nécessaire.
 
 ## Limites de cette démonstration
-Ce dépôt contient uniquement une interface front-end. Les profils, publications, annonces et conversations sont des données de démonstration. Il n’y a pas encore de serveur, de base de données, de comptes réels ni de messagerie persistante. Ne saisir aucune information personnelle ou confidentielle.
+Les profils, publications, annonces et conversations sont des données de démonstration. Il n’y a pas encore de serveur, de base de données, de comptes réels ni de messagerie persistante. Les messages saisis restent uniquement dans la page et disparaissent au rechargement. Ne saisir aucune information personnelle ou confidentielle.
 
 La page `privacy.html` est une notice informative adaptée à la démonstration ; elle ne constitue pas encore la politique de confidentialité définitive du futur service.
 
