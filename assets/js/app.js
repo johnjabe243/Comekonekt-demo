@@ -17,8 +17,27 @@
     if (view === "messages" && window.innerWidth <= 560) {
       $("#view-messages").scrollIntoView({ behavior: "smooth", block: "start" });
     }
+    if (view !== "explore") $("#tutoring")?.classList.remove("focus-section");
   }
-  $$("[data-view]").forEach((button) => button.addEventListener("click", () => navigate(button.dataset.view)));
+  $$("[data-view]").forEach((button) => button.addEventListener("click", () => {
+    navigate(button.dataset.view);
+    if (button.dataset.focus === "tutoring") {
+      $("#tutoring")?.classList.add("focus-section");
+      $("#tutoring")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }));
+
+  const searchDrawer = $("#search-drawer");
+  $("#search-toggle").addEventListener("click", () => {
+    const open = searchDrawer.hidden;
+    searchDrawer.hidden = !open;
+    $("#search-toggle").setAttribute("aria-expanded", String(open));
+    if (open) $("#global-search").focus();
+  });
+  $("#search-close").addEventListener("click", () => {
+    searchDrawer.hidden = true;
+    $("#search-toggle").setAttribute("aria-expanded", "false");
+  });
 
   const dialog = $("#composer-dialog");
   $$("[data-open-composer]").forEach((button) => button.addEventListener("click", () => dialog.showModal()));
@@ -30,7 +49,7 @@
     article.className = "post-card";
     const head = document.createElement("div");
     head.className = "post-head";
-    head.innerHTML = '<div class="avatar avatar-blue">JA</div><div class="post-author"><strong>John Anchiza</strong><span>À l’instant</span></div>';
+    head.innerHTML = '<span class="avatar avatar-blue">JA</span><div class="post-author"><strong>John Anchiza</strong><span>À l’instant</span></div>';
     const copy = document.createElement("p");
     copy.className = "post-copy";
     copy.textContent = content;
@@ -41,7 +60,7 @@
     $("#feed-list").prepend(article);
     $("#post-content").value = "";
     dialog.close();
-    toast("Ta publication a été ajoutée au fil de démonstration.");
+    toast("Publication ajoutée au fil de démonstration.");
   });
 
   document.addEventListener("click", async (event) => {
@@ -73,9 +92,6 @@
     if (event.target.closest(".connect-button,.contact-seller,.tutor-contact")) toast("La messagerie réelle sera activée avec le backend.");
   });
 
-  document.addEventListener("submit", (event) => {
-    if (event.target.matches(".comment-area")) event.preventDefault();
-  });
   $$(".comment-area button").forEach((button) => button.addEventListener("click", () => {
     const input = button.previousElementSibling;
     if (input.value.trim()) { toast("Commentaire ajouté à cette démonstration."); input.value = ""; }
@@ -104,10 +120,10 @@
     chat.messages.forEach(([kind, content, time]) => {
       const message = document.createElement("div");
       message.className = "message " + kind;
-      const body = document.createTextNode(content);
+      message.append(document.createTextNode(content));
       const stamp = document.createElement("small");
       stamp.textContent = time;
-      message.append(body, stamp);
+      message.append(stamp);
       area.append(message);
     });
     $$(".chat-person").forEach((button) => button.classList.toggle("selected", button.dataset.chat === name));
@@ -139,11 +155,13 @@
   $("#people-search").addEventListener("keydown", (event) => { if (event.key === "Enter") filterPeople(); });
   $("#global-search").addEventListener("keydown", (event) => {
     if (event.key !== "Enter") return;
-    const query = event.target.value.trim().toLocaleLowerCase("fr");
+    const query = event.target.value.trim();
     if (!query) return;
     navigate("explore");
     $("#people-search").value = query;
     filterPeople();
+    searchDrawer.hidden = true;
+    $("#search-toggle").setAttribute("aria-expanded", "false");
   });
   $("#feed-filter").addEventListener("click", () => toast("Le fil affiche les publications les plus récentes."));
   $("#composer-dialog").addEventListener("click", (event) => {
