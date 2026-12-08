@@ -87,6 +87,13 @@
         toast("Texte copié pour le partager.");
       } else toast("Le partage sera disponible sur cet appareil.");
     }
+    const favorite = event.target.closest(".market-favorite");
+    if (favorite) {
+      const active = favorite.getAttribute("aria-pressed") !== "true";
+      favorite.setAttribute("aria-pressed", String(active));
+      favorite.setAttribute("aria-label", active ? "Retirer des favoris" : "Ajouter aux favoris");
+      toast(active ? "Annonce ajoutée aux favoris de démonstration." : "Annonce retirée des favoris.");
+    }
     const alertButton = event.target.closest("[data-demo-alert]");
     if (alertButton) toast(alertButton.dataset.demoAlert);
     if (event.target.closest(".connect-button,.contact-seller,.tutor-contact")) toast("La messagerie réelle sera activée avec le backend.");
