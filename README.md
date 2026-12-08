@@ -1,56 +1,31 @@
-# Comekonekt — Prototype
+# Comekonekt — Prototype de démonstration
 
-Prototype front-end responsive du projet Comekonekt, un espace communautaire destiné aux étudiants.
+Prototype front-end responsive du réseau étudiant Comekonekt.
 
 ## Aperçu
+- Accueil et fil d’actualité
+- Explorer : étudiants, communautés et tutorat
+- Marché étudiant
+- Messages
+- Profil accessible depuis l’avatar de l’en-tête
+- Recherche ouverte depuis une icône dans l’en-tête
 
-Cette version permet d'explorer une première proposition d'interface :
-- Fil d'actualité et création locale de publications
-- Exploration de profils fictifs
-- Marketplace étudiante (annonces de démonstration)
-- Espace tutorat
-- Interface de messagerie avec échanges simulés
-- Profil étudiant
-- Navigation adaptée aux mobiles
-- Page d'information sur la confidentialité du prototype
+## Navigation
+La navigation principale comporte quatre destinations : **Accueil**, **Explorer**, **Marché** et **Messages**. Le profil est accessible à partir de l’avatar, tandis que le tutorat est regroupé dans Explorer.
 
 ## Technologies
-
 - HTML5
-- CSS3 (mobile-first / responsive)
+- CSS3
 - JavaScript natif (ES6+)
+- Google Fonts (Inter)
 
-Aucun framework, compte réel, backend ou base de données n'est utilisé dans cette démonstration.
+## Lancer localement
+Ouvrir `index.html` dans un navigateur. Aucun processus de compilation n’est nécessaire.
 
-## Lancer en local
+## Limites de cette démonstration
+Ce dépôt contient uniquement une interface front-end. Les profils, publications, annonces et conversations sont des données de démonstration. Il n’y a pas encore de serveur, de base de données, de comptes réels ni de messagerie persistante. Ne saisir aucune information personnelle ou confidentielle.
 
-Ouvre `index.html` dans un navigateur. Pour un environnement local plus proche d'un hébergement web, tu peux aussi lancer un serveur statique depuis la racine du dépôt.
+La page `privacy.html` est une notice informative adaptée à la démonstration ; elle ne constitue pas encore la politique de confidentialité définitive du futur service.
 
-## Structure
-
-```
-Comekonekt-demo/
-├── index.html
-├── privacy.html
-├── assets/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── app.js
-├── .nojekyll
-└── README.md
-```
-
-## Limites importantes
-
-Les profils, annonces et conversations sont des exemples fictifs. Les publications et messages créés dans le navigateur ne sont pas persistés. Les interactions ne représentent pas encore des fonctionnalités serveur.
-
-Ce prototype ne doit pas être utilisé pour collecter des informations réelles. L'authentification, les autorisations côté serveur, la validation des données, la protection des sessions, la base PostgreSQL, la modération, la journalisation sécurisée et les tests de sécurité restent à concevoir et implémenter avant toute mise en production.
-
-## Hébergement
-
-Le projet est prévu pour GitHub Pages, à partir de la branche `main` et du dossier racine (`/ `).
-
-URL cible : https://johnjabe243.github.io/Comekonekt-demo/
-
-L'URL ne sera active qu'après activation de GitHub Pages dans les paramètres du dépôt et fin du déploiement.
+## Publication
+Le site est prévu pour GitHub Pages depuis la branche `main`, à la racine du dépôt.
