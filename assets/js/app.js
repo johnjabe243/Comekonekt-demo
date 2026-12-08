@@ -98,51 +98,82 @@
   }));
 
   const chatContent = {
-    "Marie Kanku": { initials: "MK", cls: "avatar-purple", messages: [
-      ["received", "Salut John ! Tu avances sur le groupe de révision ?", "10:35"],
-      ["sent", "Oui, je prépare une petite organisation pour cette semaine.", "10:39"],
-      ["received", "Tu peux m’envoyer les exercices.", "10:42"]
+    "Marie Kanku": { initials:"MK", cls:"avatar-purple", messages:[
+      ["received","Salut John ! Tu avances sur le groupe de révision ?","10:35"],
+      ["sent","Oui, je prépare une petite organisation pour cette semaine.","10:39"],
+      ["received","Tu peux m’envoyer les exercices.","10:42"]
     ]},
-    "Patrick Kasongo": { initials: "PK", cls: "avatar-orange", messages: [
-      ["received", "Salut ! Tu as vu les notes que j’ai partagées ?", "Hier"],
-      ["sent", "Oui, merci pour le partage !", "Hier"],
-      ["received", "Avec plaisir, on s’entraide.", "Hier"]
+    "Patrick Kasongo": { initials:"PK", cls:"avatar-orange", messages:[
+      ["received","Salut ! Tu as vu les notes que j’ai partagées ?","Hier"],
+      ["sent","Oui, merci pour le partage !","Hier"],
+      ["received","Avec plaisir, on s’entraide.","Hier"]
+    ]},
+    "Amina Nsimba": { initials:"AN", cls:"avatar-green", messages:[
+      ["received","On se retrouve à la bibliothèque ?","Lun."],
+      ["sent","Oui, vers 14 heures. À tout à l’heure !","Lun."]
     ]}
   };
-  function setChat(name) {
-    const chat = chatContent[name];
-    if (!chat) return;
-    $("#chat-name").textContent = name;
-    $("#chat-avatar").textContent = chat.initials;
-    $("#chat-avatar").className = "avatar " + chat.cls;
-    const area = $("#chat-messages");
+  function renderChat(name) {
+    const chat=chatContent[name];
+    if(!chat) return;
+    $("#chat-name").textContent=name;
+    $("#chat-avatar").textContent=chat.initials;
+    $("#chat-avatar").className="avatar "+chat.cls;
+    const area=$("#chat-messages");
     area.replaceChildren();
-    chat.messages.forEach(([kind, content, time]) => {
-      const message = document.createElement("div");
-      message.className = "message " + kind;
-      message.append(document.createTextNode(content));
-      const stamp = document.createElement("small");
-      stamp.textContent = time;
-      message.append(stamp);
+    chat.messages.forEach(([kind,content,time],index)=>{
+      if(name==="Marie Kanku" && index===2){
+        const divider=document.createElement("div");
+        divider.className="unread-divider";
+        divider.innerHTML="<span>1 message non lu</span>";
+        area.append(divider);
+      }
+      const message=document.createElement("div");
+      message.className="message "+kind;
+      const body=document.createElement("span");
+      body.textContent=content;
+      const stamp=document.createElement("small");
+      stamp.textContent=time;
+      if(kind==="sent"){const checks=document.createElement("b");checks.className="message-check";checks.textContent="✓✓";stamp.append(" ",checks);}
+      message.append(body,stamp);
       area.append(message);
     });
-    $$(".chat-person").forEach((button) => button.classList.toggle("selected", button.dataset.chat === name));
+    $$(".conversation-item").forEach(item=>item.classList.toggle("active",item.dataset.chat===name));
+    area.scrollTop=area.scrollHeight;
   }
-  $$(".chat-person").forEach((button) => button.addEventListener("click", () => setChat(button.dataset.chat)));
-  $("#chat-form").addEventListener("submit", (event) => {
+  function openConversation(name){
+    renderChat(name);
+    $("#conversation-panel").classList.add("is-hidden-mobile");
+    $("#conversation-thread").classList.add("is-open-mobile");
+  }
+  function closeConversation(){
+    $("#conversation-panel").classList.remove("is-hidden-mobile");
+    $("#conversation-thread").classList.remove("is-open-mobile");
+  }
+  $$(".conversation-item").forEach(item=>item.addEventListener("click",()=>openConversation(item.dataset.chat)));
+  $("#thread-back").addEventListener("click",closeConversation);
+  $("#new-message").addEventListener("click",()=>toast("La recherche de nouveaux contacts sera connectée dans la prochaine version."));
+  $("#thread-info").addEventListener("click",()=>toast("Profil du contact — aperçu de démonstration."));
+  $("#compose-attach").addEventListener("click",()=>toast("Le partage de fichiers sera disponible avec le backend."));
+  $("#compose-emoji").addEventListener("click",()=>{$("#chat-input").value += " 😊";$("#chat-input").focus();});
+  $("#conversation-search").addEventListener("input",(event)=>{
+    const term=event.target.value.trim().toLocaleLowerCase("fr");
+    $$(".conversation-item").forEach(item=>item.hidden=!item.textContent.toLocaleLowerCase("fr").includes(term));
+  });
+  $("#chat-form").addEventListener("submit",(event)=>{
     event.preventDefault();
-    const input = $("#chat-input");
-    const value = input.value.trim();
-    if (!value) return;
-    const message = document.createElement("div");
-    message.className = "message sent";
-    message.append(document.createTextNode(value));
-    const stamp = document.createElement("small");
-    stamp.textContent = "À l’instant";
-    message.append(stamp);
+    const input=$("#chat-input");
+    const value=input.value.trim();
+    if(!value)return;
+    const message=document.createElement("div");
+    message.className="message sent message-enter";
+    const body=document.createElement("span");body.textContent=value;
+    const stamp=document.createElement("small");stamp.textContent=new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit"}).format(new Date());
+    const checks=document.createElement("b");checks.className="message-check";checks.textContent="✓";
+    stamp.append(" ",checks);message.append(body,stamp);
     $("#chat-messages").append(message);
-    input.value = "";
-    $("#chat-messages").scrollTop = $("#chat-messages").scrollHeight;
+    input.value="";
+    $("#chat-messages").scrollTo({top:$("#chat-messages").scrollHeight,behavior:"smooth"});
   });
 
   function filterPeople() {
