@@ -3,91 +3,123 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172b4d">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Comekonekt — le réseau qui rapproche les étudiants.">
   <title>Comekonekt — Le réseau étudiant</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#" aria-label="Comekonekt accueil"><span class="brand-mark">c</span><span>come<span class="brand-accent">konekt</span></span></a>
+      <a class="brand" href="#" aria-label="Comekonekt accueil"><span class="brand-mark">C</span><span>come<span class="brand-accent">konekt</span></span></a>
       <p class="side-caption">ESPACE ÉTUDIANT</p>
       <nav class="side-nav" aria-label="Navigation principale">
-        <button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span>Accueil</button>
-        <button class="nav-link" data-view="explore"><span class="nav-icon">⌕</span>Explorer</button>
-        <button class="nav-link" data-view="market"><span class="nav-icon">▤</span>Marketplace</button>
-        <button class="nav-link" data-view="tutoring"><span class="nav-icon">▧</span>Tutorat</button>
-        <button class="nav-link" data-view="messages"><span class="nav-icon">▱</span>Messages <span class="nav-count">2</span></button>
+        <button class="nav-link active" data-view="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+        <button class="nav-link" data-view="explore"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>Explorer</button>
+        <button class="nav-link" data-view="market"><svg viewBox="0 0 24 24"><path d="M4 7h16v14H4zM8 7V4h8v3M8 12h8M8 16h5"/></svg>Marché</button>
+        <button class="nav-link" data-view="messages"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.7-4.3A8 8 0 1 1 21 11.5Z"/></svg>Messages <span class="nav-count">2</span></button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="mini-profile"><div class="avatar avatar-blue">JA</div><div><strong>John Anchiza</strong><small>Étudiant · Démo</small></div><span class="more">···</span></div>
+        <button class="mini-profile" data-view="profile"><span class="avatar avatar-blue">JA</span><span><strong>John Anchiza</strong><small>Voir mon profil</small></span><span class="profile-arrow">↗</span></button>
         <p class="side-foot">Un espace pour avancer ensemble.</p>
       </div>
     </aside>
 
     <main class="main-area">
       <header class="topbar">
-        <a class="brand mobile-brand" href="#"><span class="brand-mark">c</span><span>come<span class="brand-accent">konekt</span></span></a>
-        <div class="top-search"><span>⌕</span><input id="global-search" type="search" placeholder="Rechercher des étudiants, cours, annonces..." aria-label="Rechercher"></div>
-        <div class="top-actions"><button class="icon-button" aria-label="Notifications">♧<i></i></button><button class="avatar avatar-blue top-avatar" data-view="profile" aria-label="Mon profil">JA</button></div>
+        <a class="brand mobile-brand" href="#"><span class="brand-mark">C</span><span>come<span class="brand-accent">konekt</span></span></a>
+        <div class="topbar-spacer"></div>
+        <button class="icon-button search-toggle" id="search-toggle" aria-label="Ouvrir la recherche" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+        <button class="icon-button notification-button" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i></i></button>
+        <button class="avatar avatar-blue top-avatar" data-view="profile" aria-label="Ouvrir mon profil">JA</button>
       </header>
+      <div class="search-drawer" id="search-drawer" hidden>
+        <label class="sr-only" for="global-search">Rechercher dans Comekonekt</label>
+        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="global-search" type="search" placeholder="Rechercher un étudiant, un sujet…">
+        <button id="search-close" aria-label="Fermer la recherche">×</button>
+      </div>
 
       <div class="content-wrap">
         <section class="view active" id="view-home">
-          <div class="page-heading"><div><p class="eyebrow">MARDI 08 DÉCEMBRE 2026</p><h1>Bonjour John <span class="wave">👋</span></h1><p class="muted">Ton campus, tes idées et ta communauté au même endroit.</p></div><button class="primary-button" data-open-composer>＋ Publier</button></div>
-          <div class="home-grid">
+          <div class="home-intro">
+            <div><p class="eyebrow">MARDI 08 DÉCEMBRE 2026</p><h1>Bonjour John.</h1><p class="intro-copy">Les idées avancent mieux ensemble.</p></div>
+            <button class="primary-button" data-open-composer>＋ <span>Créer une publication</span></button>
+          </div>
+          <div class="home-layout">
             <div class="feed-column">
               <section class="composer-card">
-                <div class="avatar avatar-blue">JA</div>
-                <button class="composer-trigger" data-open-composer>Quoi de neuf dans ta vie étudiante ?</button>
-                <button class="composer-send" data-open-composer>＋</button>
+                <span class="avatar avatar-blue">JA</span>
+                <button class="composer-trigger" data-open-composer>Partage une idée avec la communauté…</button>
+                <button class="composer-send" data-open-composer aria-label="Créer une publication">＋</button>
               </section>
-              <div class="section-row"><h2>Fil d’actualité</h2><button class="text-button" id="feed-filter">Les plus récents⌄</button></div>
+              <div class="section-row"><h2>Fil d’actualité</h2><button class="text-button" id="feed-filter">Plus récents <span>⌄</span></button></div>
               <div id="feed-list">
                 <article class="post-card">
-                  <div class="post-head"><div class="avatar avatar-purple">MK</div><div class="post-author"><strong>Marie Kanku</strong><span>Sciences informatiques · 24 min</span></div><button class="more-button" aria-label="Plus d'options">···</button></div>
+                  <div class="post-head"><span class="avatar avatar-purple">MK</span><div class="post-author"><strong>Marie Kanku</strong><span>Sciences informatiques · Il y a 24 min</span></div><button class="more-button" aria-label="Plus d'options">···</button></div>
                   <p class="post-copy">On organise un groupe de révision en algorithmique cette semaine. L’objectif : comprendre les structures de données avec des exemples concrets. Qui est partant ?</p>
                   <div class="post-tags"><span>#Algorithmique</span><span>#ÉtudeEnGroupe</span></div>
                   <div class="post-actions"><button data-like>♡ <span>18</span></button><button data-comment>▢ <span>Commenter</span></button><button data-share>↗ <span>Partager</span></button></div>
-                  <div class="comment-area" hidden><input placeholder="Écrire un commentaire..." aria-label="Commentaire"><button>Envoyer</button></div>
+                  <div class="comment-area" hidden><input placeholder="Écrire un commentaire…" aria-label="Commentaire"><button>Envoyer</button></div>
                 </article>
                 <article class="post-card">
-                  <div class="post-head"><div class="avatar avatar-orange">PK</div><div class="post-author"><strong>Patrick Kasongo</strong><span>Économie · 1 h</span></div><button class="more-button" aria-label="Plus d'options">···</button></div>
+                  <div class="post-head"><span class="avatar avatar-orange">PK</span><div class="post-author"><strong>Patrick Kasongo</strong><span>Sciences économiques · Il y a 1 h</span></div><button class="more-button" aria-label="Plus d'options">···</button></div>
                   <p class="post-copy">Petit rappel : le partage de notes et de ressources peut vraiment faire la différence. J’ai ajouté mes fiches de comptabilité dans le groupe de la promotion.</p>
                   <div class="post-actions"><button data-like>♡ <span>9</span></button><button data-comment>▢ <span>Commenter</span></button><button data-share>↗ <span>Partager</span></button></div>
-                  <div class="comment-area" hidden><input placeholder="Écrire un commentaire..." aria-label="Commentaire"><button>Envoyer</button></div>
+                  <div class="comment-area" hidden><input placeholder="Écrire un commentaire…" aria-label="Commentaire"><button>Envoyer</button></div>
                 </article>
               </div>
             </div>
             <aside class="right-column">
-              <section class="panel-card welcome-card"><div class="welcome-symbol">✳</div><p class="eyebrow">BIENVENUE SUR COMEKONEKT</p><h3>Grandis avec ta communauté.</h3><p class="muted">Apprends, partage et trouve les bonnes personnes pour tes projets.</p><button class="outline-button" data-view="explore">Découvrir la communauté</button></section>
-              <section class="panel-card"><div class="section-row"><h3>Raccourcis</h3><span class="muted tiny">Explorer</span></div><button class="shortcut" data-view="market"><span class="shortcut-icon mint">▤</span><span><strong>Marketplace</strong><small>Échange entre étudiants</small></span><b>›</b></button><button class="shortcut" data-view="tutoring"><span class="shortcut-icon lilac">▧</span><span><strong>Tutorat</strong><small>Donne ou trouve de l’aide</small></span><b>›</b></button><button class="shortcut" data-view="messages"><span class="shortcut-icon sand">▱</span><span><strong>Messages</strong><small>Continue tes conversations</small></span><b>›</b></button></section>
-              <section class="panel-card trends"><h3>Dans la communauté</h3><p><strong>#VieÉtudiante</strong><small>Discussions et conseils</small></p><p><strong>#DéveloppementWeb</strong><small>Projets et entraide</small></p><p><strong>#Révisions</strong><small>Prépare tes examens ensemble</small></p></section>
+              <section class="community-banner"><p class="eyebrow">COMEKONEKT · COMMUNAUTÉ</p><h2>Apprendre, partager,<br>progresser ensemble.</h2><p>Rencontre des étudiants qui font avancer tes idées.</p><button class="light-button" data-view="explore">Explorer la communauté <span>→</span></button></section>
+              <section class="panel-card">
+                <div class="section-row"><h3>Accès rapide</h3><span class="muted tiny">Découvrir</span></div>
+                <button class="shortcut" data-view="market"><span class="shortcut-icon">▤</span><span><strong>Marché étudiant</strong><small>Livres, matériel et services</small></span><b>→</b></button>
+                <button class="shortcut" data-view="explore" data-focus="tutoring"><span class="shortcut-icon">▧</span><span><strong>Tutorat</strong><small>Apprendre et transmettre</small></span><b>→</b></button>
+                <button class="shortcut" data-view="messages"><span class="shortcut-icon">◌</span><span><strong>Messages</strong><small>Retrouver tes conversations</small></span><b>→</b></button>
+              </section>
+              <section class="panel-card trends"><h3>Sujets à suivre</h3><p><strong>#DéveloppementWeb</strong><small>Projets et entraide</small></p><p><strong>#Révisions</strong><small>Prépare tes examens ensemble</small></p></section>
             </aside>
           </div>
         </section>
 
-        <section class="view" id="view-explore"><div class="page-heading"><div><p class="eyebrow">FAIS DE NOUVELLES RENCONTRES</p><h1>Explorer</h1><p class="muted">Découvre des étudiants et des communautés qui partagent tes intérêts.</p></div></div><div class="search-panel"><input id="people-search" placeholder="Rechercher par nom, filière ou intérêt..."><button class="primary-button" id="people-search-button">Rechercher</button></div><div class="people-grid" id="people-grid"><article class="person-card"><div class="person-cover cover-one"></div><div class="person-info"><div class="avatar avatar-purple">MK</div><h3>Marie Kanku</h3><p>Sciences informatiques</p><span class="pill">Algorithmique</span><button class="outline-button connect-button">Se connecter</button></div></article><article class="person-card"><div class="person-cover cover-two"></div><div class="person-info"><div class="avatar avatar-orange">PK</div><h3>Patrick Kasongo</h3><p>Sciences économiques</p><span class="pill">Entrepreneuriat</span><button class="outline-button connect-button">Se connecter</button></div></article><article class="person-card"><div class="person-cover cover-three"></div><div class="person-info"><div class="avatar avatar-green">AN</div><h3>Amina Nsimba</h3><p>Communication</p><span class="pill">Design</span><button class="outline-button connect-button">Se connecter</button></div></article></div></section>
+        <section class="view" id="view-explore">
+          <div class="page-heading"><div><p class="eyebrow">RENCONTRES & APPRENTISSAGE</p><h1>Explorer</h1><p class="muted">Trouve des personnes, des groupes et des occasions d’apprendre.</p></div></div>
+          <div class="explore-tools"><label class="search-panel"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="people-search" placeholder="Nom, filière ou centre d’intérêt…"><button class="primary-button" id="people-search-button">Rechercher</button></label></div>
+          <div class="section-row"><h2>Étudiants à découvrir</h2><span class="muted tiny">Suggestions</span></div>
+          <div class="people-grid" id="people-grid">
+            <article class="person-card"><div class="person-cover cover-one"></div><div class="person-info"><span class="avatar avatar-purple">MK</span><h3>Marie Kanku</h3><p>Sciences informatiques</p><span class="pill">Algorithmique</span><button class="outline-button connect-button">Se connecter</button></div></article>
+            <article class="person-card"><div class="person-cover cover-two"></div><div class="person-info"><span class="avatar avatar-orange">PK</span><h3>Patrick Kasongo</h3><p>Sciences économiques</p><span class="pill">Entrepreneuriat</span><button class="outline-button connect-button">Se connecter</button></div></article>
+            <article class="person-card"><div class="person-cover cover-three"></div><div class="person-info"><span class="avatar avatar-green">AN</span><h3>Amina Nsimba</h3><p>Communication</p><span class="pill">Design</span><button class="outline-button connect-button">Se connecter</button></div></article>
+          </div>
+          <div class="section-row tutoring-heading" id="tutoring"><h2>Apprendre avec un étudiant</h2><span class="muted tiny">Tutorat</span></div>
+          <div class="tutor-list">
+            <article class="tutor-card"><span class="avatar avatar-purple">MK</span><div class="tutor-details"><h3>Marie Kanku <span class="status-dot">Disponible</span></h3><p>Algorithmique et structures de données</p><small>Sciences informatiques · Niveau universitaire</small></div><button class="outline-button tutor-contact">Contacter</button></article>
+            <article class="tutor-card"><span class="avatar avatar-green">AN</span><div class="tutor-details"><h3>Amina Nsimba <span class="status-dot">Disponible</span></h3><p>Anglais académique et expression écrite</p><small>Communication · Tous niveaux</small></div><button class="outline-button tutor-contact">Contacter</button></article>
+          </div>
+        </section>
 
-        <section class="view" id="view-market"><div class="page-heading"><div><p class="eyebrow">ÉCHANGE ENTRE ÉTUDIANTS</p><h1>Marketplace</h1><p class="muted">Trouve du matériel, des livres et des services près de ta communauté.</p></div><button class="primary-button" data-demo-alert="La publication d’une annonce sera disponible dans la prochaine version.">＋ Déposer une annonce</button></div><div class="market-grid"><article class="market-card"><div class="product-visual book-visual">BOOK</div><div class="market-info"><span class="pill">Livre</span><h3>Introduction à l’algorithmique</h3><p>Bon état · Disponible</p><div class="market-bottom"><strong>25 $</strong><button class="outline-button contact-seller">Contacter</button></div></div></article><article class="market-card"><div class="product-visual laptop-visual">DEVICE</div><div class="market-info"><span class="pill">Électronique</span><h3>Clavier sans fil</h3><p>Très bon état · Disponible</p><div class="market-bottom"><strong>12 $</strong><button class="outline-button contact-seller">Contacter</button></div></div></article><article class="market-card"><div class="product-visual notes-visual">NOTES</div><div class="market-info"><span class="pill">Ressource</span><h3>Fiches de comptabilité</h3><p>PDF · Partage étudiant</p><div class="market-bottom"><strong>Gratuit</strong><button class="outline-button contact-seller">Contacter</button></div></div></article></div></section>
+        <section class="view" id="view-market"><div class="page-heading"><div><p class="eyebrow">ÉCHANGE ENTRE ÉTUDIANTS</p><h1>Marché étudiant</h1><p class="muted">Trouve du matériel, des livres et des services dans ta communauté.</p></div><button class="primary-button" data-demo-alert="La publication d’une annonce sera disponible dans la prochaine version.">＋ <span>Déposer une annonce</span></button></div><div class="market-grid"><article class="market-card"><div class="product-visual book-visual">LIVRES</div><div class="market-info"><span class="pill">Livre</span><h3>Introduction à l’algorithmique</h3><p>Bon état · Disponible</p><div class="market-bottom"><strong>25 $</strong><button class="outline-button contact-seller">Contacter</button></div></div></article><article class="market-card"><div class="product-visual laptop-visual">MATÉRIEL</div><div class="market-info"><span class="pill">Électronique</span><h3>Clavier sans fil</h3><p>Très bon état · Disponible</p><div class="market-bottom"><strong>12 $</strong><button class="outline-button contact-seller">Contacter</button></div></div></article><article class="market-card"><div class="product-visual notes-visual">RESSOURCES</div><div class="market-info"><span class="pill">Ressource</span><h3>Fiches de comptabilité</h3><p>PDF · Partage étudiant</p><div class="market-bottom"><strong>Gratuit</strong><button class="outline-button contact-seller">Contacter</button></div></div></article></div></section>
 
-        <section class="view" id="view-tutoring"><div class="page-heading"><div><p class="eyebrow">APPRENDS ENSEMBLE</p><h1>Tutorat</h1><p class="muted">Trouve un accompagnement ou partage tes connaissances.</p></div><button class="primary-button" data-demo-alert="La création d’une offre de tutorat sera disponible prochainement.">＋ Proposer mon aide</button></div><div class="tutor-list"><article class="tutor-card"><div class="avatar avatar-purple">MK</div><div class="tutor-details"><h3>Marie Kanku <span class="pill">Disponible</span></h3><p>Algorithmique et structures de données</p><small>Sciences informatiques · Niveau universitaire</small></div><button class="outline-button tutor-contact">Contacter</button></article><article class="tutor-card"><div class="avatar avatar-green">AN</div><div class="tutor-details"><h3>Amina Nsimba <span class="pill">Disponible</span></h3><p>Anglais académique et expression écrite</p><small>Communication · Tous niveaux</small></div><button class="outline-button tutor-contact">Contacter</button></article></div></section>
+        <section class="view" id="view-messages"><div class="page-heading"><div><p class="eyebrow">ÉCHANGES PRIVÉS</p><h1>Messages</h1><p class="muted">Garde le contact avec ta communauté.</p></div></div><div class="chat-layout"><div class="chat-list"><div class="chat-list-title">Conversations <span>2</span></div><button class="chat-person selected" data-chat="Marie Kanku"><span class="avatar avatar-purple">MK</span><span class="chat-person-copy"><strong>Marie Kanku</strong><small>Tu peux m’envoyer les exercices.</small></span><time>10:42</time></button><button class="chat-person" data-chat="Patrick Kasongo"><span class="avatar avatar-orange">PK</span><span class="chat-person-copy"><strong>Patrick Kasongo</strong><small>Merci pour le partage !</small></span><time>Hier</time></button></div><div class="chat-window"><div class="chat-header"><span class="avatar avatar-purple" id="chat-avatar">MK</span><div><strong id="chat-name">Marie Kanku</strong><small>Conversation de démonstration</small></div></div><div class="chat-messages" id="chat-messages"><div class="message received">Salut John ! Tu avances sur le groupe de révision ?<small>10:35</small></div><div class="message sent">Oui, je prépare une petite organisation pour cette semaine.<small>10:39</small></div><div class="message received">Tu peux m’envoyer les exercices.<small>10:42</small></div></div><form class="chat-compose" id="chat-form"><input id="chat-input" placeholder="Écrire un message…" autocomplete="off"><button class="primary-button" aria-label="Envoyer">→</button></form></div></div></section>
 
-        <section class="view" id="view-messages"><div class="page-heading"><div><p class="eyebrow">RESTE EN CONTACT</p><h1>Messages</h1><p class="muted">Tes échanges avec la communauté.</p></div></div><div class="chat-layout"><div class="chat-list"><div class="chat-list-title">Conversations <span>2</span></div><button class="chat-person selected" data-chat="Marie Kanku"><div class="avatar avatar-purple">MK</div><div><strong>Marie Kanku</strong><small>Tu peux m’envoyer les exercices.</small></div><time>10:42</time></button><button class="chat-person" data-chat="Patrick Kasongo"><div class="avatar avatar-orange">PK</div><div><strong>Patrick Kasongo</strong><small>Merci pour le partage !</small></div><time>Hier</time></button></div><div class="chat-window"><div class="chat-header"><div class="avatar avatar-purple" id="chat-avatar">MK</div><div><strong id="chat-name">Marie Kanku</strong><small>Conversation de démonstration</small></div></div><div class="chat-messages" id="chat-messages"><div class="message received">Salut John ! Tu avances sur le groupe de révision ?<small>10:35</small></div><div class="message sent">Oui, je prépare une petite organisation pour cette semaine.<small>10:39</small></div><div class="message received">Tu peux m’envoyer les exercices.<small>10:42</small></div></div><form class="chat-compose" id="chat-form"><input id="chat-input" placeholder="Écrire un message..." autocomplete="off"><button class="primary-button" aria-label="Envoyer">➤</button></form></div></div></section>
-
-        <section class="view" id="view-profile"><div class="page-heading"><div><p class="eyebrow">TON ESPACE</p><h1>Mon profil</h1><p class="muted">Présente-toi à la communauté étudiante.</p></div><button class="outline-button" data-demo-alert="La modification du profil sera disponible dans la prochaine version.">Modifier le profil</button></div><div class="profile-card"><div class="profile-cover"></div><div class="profile-body"><div class="avatar avatar-blue profile-avatar">JA</div><h2>John Anchiza</h2><p class="muted">Étudiant · Développeur web en formation</p><p>Passionné par la technologie, la résolution de problèmes et la création de produits utiles.</p><div class="profile-stats"><span><strong>12</strong> connexions</span><span><strong>4</strong> publications</span><span><strong>2</strong> groupes</span></div></div></div></section>
+        <section class="view" id="view-profile"><div class="page-heading"><div><p class="eyebrow">TON ESPACE</p><h1>Mon profil</h1><p class="muted">Présente-toi à la communauté étudiante.</p></div><button class="outline-button" data-demo-alert="La modification du profil sera disponible dans la prochaine version.">Modifier le profil</button></div><div class="profile-card"><div class="profile-cover"></div><div class="profile-body"><span class="avatar avatar-blue profile-avatar">JA</span><h2>John Anchiza</h2><p class="muted">Étudiant · Développeur web en formation</p><p>Passionné par la technologie, la résolution de problèmes et la création de produits utiles.</p><div class="profile-stats"><span><strong>12</strong> connexions</span><span><strong>4</strong> publications</span><span><strong>2</strong> groupes</span></div></div></div></section>
         <footer class="site-footer">Comekonekt · Prototype de démonstration · <a href="privacy.html">Confidentialité</a></footer>
       </div>
     </main>
   </div>
 
-  <nav class="mobile-nav" aria-label="Navigation mobile"><button class="active" data-view="home"><span>⌂</span>Accueil</button><button data-view="explore"><span>⌕</span>Explorer</button><button data-view="market"><span>▤</span>Marché</button><button data-view="messages"><span>▱</span>Messages</button><button data-view="profile"><span>◯</span>Profil</button></nav>
+  <nav class="mobile-nav" aria-label="Navigation principale">
+    <button class="active" data-view="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></button>
+    <button data-view="explore"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Explorer</span></button>
+    <button data-view="market"><svg viewBox="0 0 24 24"><path d="M4 7h16v14H4zM8 7V4h8v3M8 12h8M8 16h5"/></svg><span>Marché</span></button>
+    <button data-view="messages"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.7-4.3A8 8 0 1 1 21 11.5Z"/></svg><span>Messages</span></button>
+  </nav>
 
-  <dialog id="composer-dialog" class="composer-dialog"><form method="dialog" id="post-form"><div class="dialog-head"><h2>Créer une publication</h2><button class="close-dialog" aria-label="Fermer">×</button></div><textarea id="post-content" placeholder="Partage une idée, une question ou une ressource avec la communauté..." required></textarea><div class="dialog-foot"><span class="muted tiny">Reste respectueux et constructif.</span><button class="primary-button" id="publish-button" value="publish">Publier</button></div></form></dialog>
+  <dialog id="composer-dialog" class="composer-dialog"><form method="dialog" id="post-form"><div class="dialog-head"><h2>Créer une publication</h2><button class="close-dialog" aria-label="Fermer">×</button></div><textarea id="post-content" placeholder="Partage une idée, une question ou une ressource avec la communauté…" required></textarea><div class="dialog-foot"><span class="muted tiny">Reste respectueux et constructif.</span><button class="primary-button" id="publish-button" value="publish">Publier</button></div></form></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="assets/js/app.js"></script>
 </body>
