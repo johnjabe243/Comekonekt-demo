@@ -117,3 +117,82 @@
  .discovery-card small{font-size:11px;margin:0 11px}
  .feed-home-section{margin-top:27px}
 }
+
+
+/* Comekonekt conversation experience — native system typography and restrained motion */
+:root{--motion-fast:160ms;--motion-ui:220ms}
+html{scroll-behavior:smooth}
+body,button,input,textarea,select{font-family:Roboto,"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+button,a,.icon-button,.nav-link,.mobile-nav button{ -webkit-tap-highlight-color:transparent}
+button{transition:background-color var(--motion-fast) ease,border-color var(--motion-fast) ease,color var(--motion-fast) ease,transform var(--motion-fast) ease}
+.view{animation:view-arrive var(--motion-ui) ease both}
+@keyframes view-arrive{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.messages-view .messages-heading{margin-bottom:20px}
+.messages-heading .icon-button{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--blue);font-size:25px}
+.messenger-shell{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);height:min(690px,calc(100vh - 235px));min-height:510px;border:1px solid #dce2e9;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 5px 22px #172b4908}
+.conversation-panel{display:flex;flex-direction:column;min-width:0;background:#fff;border-right:1px solid #e5e9ee}
+.conversation-tools{padding:14px;border-bottom:1px solid #edf0f3}
+.conversation-search{height:40px;border-radius:22px;background:#f2f4f6;display:flex;align-items:center;gap:9px;padding:0 13px}
+.conversation-search svg{width:17px;height:17px;fill:none;stroke:#7d8997;stroke-width:1.8}
+.conversation-search input{width:100%;border:0;outline:0;background:transparent;font-size:13px;color:var(--ink)}
+.conversation-list{overflow-y:auto;flex:1}
+.conversation-item{width:100%;display:flex;align-items:center;gap:12px;padding:13px 15px;border:0;border-bottom:1px solid #f0f2f4;background:#fff;text-align:left;color:var(--ink)}
+.conversation-item:hover{background:#f7f9fb}
+.conversation-item.active{background:#eef3f9}
+.conversation-item>.avatar{width:47px;height:47px;flex:0 0 47px}
+.conversation-copy{min-width:0;display:flex;flex-direction:column;gap:5px;flex:1}
+.conversation-copy strong{font-size:14px;font-weight:650}
+.conversation-copy small{font-size:12px;color:#7a8795;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conversation-meta{align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:7px;color:#8793a0;font-size:10px}
+.unread-dot{width:8px;height:8px;background:#2d9a78;border-radius:50%}
+.conversation-note{margin:0;padding:12px 14px;color:#97a1ad;font-size:10px;text-align:center;border-top:1px solid #edf0f3}
+.conversation-thread{min-width:0;display:flex;flex-direction:column;background:#101a20;color:#e9edef;position:relative}
+.thread-header{height:66px;flex:0 0 66px;display:flex;align-items:center;gap:11px;padding:0 18px;background:#202c33;border-bottom:1px solid #2a3942}
+.thread-header>.avatar{width:40px;height:40px}
+.thread-contact{display:flex;flex-direction:column;gap:4px;flex:1}
+.thread-contact strong{font-size:14px;font-weight:650;color:#f3f5f6}
+.thread-contact small{font-size:11px;color:#aebac1}
+.online-dot{display:inline-block;width:7px;height:7px;background:#35b889;border-radius:50%;margin-right:4px}
+.thread-action,.thread-back{border:0;background:transparent;color:#c4cdd2;font-size:21px;padding:8px}
+.thread-back{display:none}
+.thread-date{display:flex;justify-content:center;padding:14px 0 3px}
+.thread-date span{background:#26343c;color:#b6c1c7;border-radius:7px;padding:5px 10px;font-size:10px}
+.chat-messages{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding:18px 5.5%;background-color:#101a20;background-image:radial-gradient(#ffffff09 .7px,transparent .7px);background-size:17px 17px;overscroll-behavior:contain}
+.message{position:relative;max-width:min(78%,460px);padding:9px 11px 7px;border-radius:8px;font-size:14px;line-height:1.48;box-shadow:0 1px 1px #0002;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}
+.message.received{align-self:flex-start;background:#202c33;color:#e9edef;border-top-left-radius:3px}
+.message.sent{align-self:flex-end;background:#254f68;color:#f2f6f8;border-top-right-radius:3px}
+.message small{align-self:flex-end;font-size:9px;color:#aebdc4;line-height:1}
+.message-check{color:#7bc5db;font-size:11px;letter-spacing:-2px;padding-left:3px}
+.unread-divider{display:flex;align-items:center;justify-content:center;margin:12px 0;color:#b3c0c6}
+.unread-divider:before,.unread-divider:after{content:"";height:1px;background:#34434b;flex:1}
+.unread-divider span{font-size:10px;padding:0 12px;background:#19262d;border-radius:12px}
+.chat-compose{display:flex;align-items:center;gap:8px;padding:11px 13px;background:#202c33;min-height:65px}
+.chat-compose input{height:43px;min-width:0;flex:1;border:0;border-radius:22px;background:#2a3942;color:#edf2f4;padding:0 16px;font-size:14px;outline:none}
+.chat-compose input::placeholder{color:#aebac1}
+.compose-attach,.compose-emoji{width:34px;height:38px;flex:0 0 34px;border:0;background:transparent;color:#b6c2c8;font-size:23px}
+.compose-send{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;background:#2857a4;color:#fff;display:grid;place-items:center}
+.compose-send svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.message-enter{animation:message-pop 180ms cubic-bezier(.2,.75,.25,1) both;transform-origin:bottom right}
+@keyframes message-pop{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.conversation-item[hidden]{display:none}
+@media(max-width:800px){.messenger-shell{height:calc(100vh - 245px);min-height:490px;grid-template-columns:260px minmax(0,1fr)}}
+@media(max-width:560px){
+ .messages-view .messages-heading{margin-bottom:17px}
+ .messenger-shell{display:block;height:calc(100dvh - 230px);min-height:430px;margin:0 -2px;border-radius:9px;position:relative}
+ .conversation-panel{height:100%;border-right:0;transition:transform 220ms ease,opacity 180ms ease}
+ .conversation-panel.is-hidden-mobile{display:none}
+ .conversation-item{padding:14px 13px}
+ .conversation-thread{display:none;height:100%;width:100%;position:absolute;inset:0}
+ .conversation-thread.is-open-mobile{display:flex;animation:thread-in 220ms ease both}
+ .thread-header{height:60px;flex-basis:60px;padding:0 10px}
+ .thread-back{display:block;font-size:29px;padding:3px 7px}
+ .thread-header>.avatar{width:38px;height:38px}
+ .chat-messages{padding:14px 12px;gap:6px}
+ .message{max-width:86%;font-size:14px;padding:8px 10px 7px}
+ .chat-compose{padding:8px 8px;gap:4px;min-height:60px}
+ .chat-compose input{height:42px;font-size:14px;padding:0 13px}
+ .compose-attach,.compose-emoji{width:29px;flex-basis:29px;font-size:21px}
+ .compose-send{width:40px;height:40px;flex-basis:40px}
+}
+@keyframes thread-in{from{opacity:.6;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
