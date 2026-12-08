@@ -45,45 +45,91 @@
 
       <div class="content-wrap">
         <section class="view active" id="view-home">
-          <div class="home-intro">
-            <div><p class="eyebrow">MARDI 08 DÉCEMBRE 2026</p><h1>Bonjour John.</h1><p class="intro-copy">Les idées avancent mieux ensemble.</p></div>
-            <button class="primary-button" data-open-composer>＋ <span>Créer une publication</span></button>
-          </div>
-          <div class="home-layout">
-            <div class="feed-column">
-              <section class="composer-card">
-                <span class="avatar avatar-blue">JA</span>
-                <button class="composer-trigger" data-open-composer>Partage une idée avec la communauté…</button>
-                <button class="composer-send" data-open-composer aria-label="Créer une publication">＋</button>
-              </section>
-              <div class="section-row"><h2>Fil d’actualité</h2><button class="text-button" id="feed-filter">Plus récents <span>⌄</span></button></div>
-              <div id="feed-list">
-                <article class="post-card">
-                  <div class="post-head"><span class="avatar avatar-purple">MK</span><div class="post-author"><strong>Marie Kanku</strong><span>Sciences informatiques · Il y a 24 min</span></div><button class="more-button" aria-label="Plus d'options">···</button></div>
-                  <p class="post-copy">On organise un groupe de révision en algorithmique cette semaine. L’objectif : comprendre les structures de données avec des exemples concrets. Qui est partant ?</p>
-                  <div class="post-tags"><span>#Algorithmique</span><span>#ÉtudeEnGroupe</span></div>
-                  <div class="post-actions"><button data-like>♡ <span>18</span></button><button data-comment>▢ <span>Commenter</span></button><button data-share>↗ <span>Partager</span></button></div>
-                  <div class="comment-area" hidden><input placeholder="Écrire un commentaire…" aria-label="Commentaire"><button>Envoyer</button></div>
-                </article>
-                <article class="post-card">
-                  <div class="post-head"><span class="avatar avatar-orange">PK</span><div class="post-author"><strong>Patrick Kasongo</strong><span>Sciences économiques · Il y a 1 h</span></div><button class="more-button" aria-label="Plus d'options">···</button></div>
-                  <p class="post-copy">Petit rappel : le partage de notes et de ressources peut vraiment faire la différence. J’ai ajouté mes fiches de comptabilité dans le groupe de la promotion.</p>
-                  <div class="post-actions"><button data-like>♡ <span>9</span></button><button data-comment>▢ <span>Commenter</span></button><button data-share>↗ <span>Partager</span></button></div>
-                  <div class="comment-area" hidden><input placeholder="Écrire un commentaire…" aria-label="Commentaire"><button>Envoyer</button></div>
-                </article>
-              </div>
+          <div class="home-welcome">
+            <div>
+              <p class="eyebrow">TON ESPACE ÉTUDIANT</p>
+              <h1>Bonjour John <span class="welcome-wave">👋</span></h1>
+              <p class="welcome-copy">Tes idées, tes rencontres et tes projets commencent ici.</p>
             </div>
-            <aside class="right-column">
-              <section class="community-banner"><p class="eyebrow">COMEKONEKT · COMMUNAUTÉ</p><h2>Apprendre, partager,<br>progresser ensemble.</h2><p>Rencontre des étudiants qui font avancer tes idées.</p><button class="light-button" data-view="explore">Explorer la communauté <span>→</span></button></section>
-              <section class="panel-card">
-                <div class="section-row"><h3>Accès rapide</h3><span class="muted tiny">Découvrir</span></div>
-                <button class="shortcut" data-view="market"><span class="shortcut-icon">▤</span><span><strong>Marché étudiant</strong><small>Livres, matériel et services</small></span><b>→</b></button>
-                <button class="shortcut" data-view="explore" data-focus="tutoring"><span class="shortcut-icon">▧</span><span><strong>Tutorat</strong><small>Apprendre et transmettre</small></span><b>→</b></button>
-                <button class="shortcut" data-view="messages"><span class="shortcut-icon">◌</span><span><strong>Messages</strong><small>Retrouver tes conversations</small></span><b>→</b></button>
-              </section>
-              <section class="panel-card trends"><h3>Sujets à suivre</h3><p><strong>#DéveloppementWeb</strong><small>Projets et entraide</small></p><p><strong>#Révisions</strong><small>Prépare tes examens ensemble</small></p></section>
-            </aside>
+            <button class="avatar avatar-blue welcome-avatar" data-view="profile" aria-label="Ouvrir mon profil">JA</button>
           </div>
+
+          <section class="home-hero">
+            <div class="hero-copy">
+              <p class="hero-kicker">COMEKONEKT · ENSEMBLE, ON AVANCE</p>
+              <h2>Les bonnes idées<br>grandissent en communauté.</h2>
+              <p>Rencontre des étudiants, partage tes connaissances et fais avancer tes projets.</p>
+              <button class="hero-button" data-view="explore">Explorer la communauté <span>→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+              <div class="hero-book book-back"></div><div class="hero-book book-front"></div>
+              <div class="hero-person"><span class="person-head"></span><span class="person-body"></span></div>
+              <span class="hero-spark spark-one">✳</span><span class="hero-spark spark-two">＋</span>
+              <span class="hero-note">IDÉES<br><b>EN ACTION</b></span>
+            </div>
+          </section>
+
+          <section class="interest-strip" aria-label="Centres d’intérêt">
+            <button class="interest-chip selected" data-view="explore">✳ <span>Communauté</span></button>
+            <button class="interest-chip" data-view="explore" data-focus="tutoring">▧ <span>Tutorat</span></button>
+            <button class="interest-chip" data-view="market">▤ <span>Marché étudiant</span></button>
+            <button class="interest-chip" data-view="explore">⌘ <span>Projets</span></button>
+            <button class="interest-chip" data-view="explore">＋ <span>Groupes</span></button>
+          </section>
+
+          <section class="home-section">
+            <div class="home-section-heading"><h2>Des étudiants à découvrir</h2><button class="section-link" data-view="explore">Voir tout <span>→</span></button></div>
+            <div class="student-rail">
+              <button class="student-mini" data-view="explore"><span class="avatar avatar-purple">MK</span><strong>Marie K.</strong><small>Informatique</small></button>
+              <button class="student-mini" data-view="explore"><span class="avatar avatar-orange">PK</span><strong>Patrick K.</strong><small>Économie</small></button>
+              <button class="student-mini" data-view="explore"><span class="avatar avatar-green">AN</span><strong>Amina N.</strong><small>Communication</small></button>
+              <button class="student-mini" data-view="explore"><span class="avatar avatar-blue">JD</span><strong>Junior D.</strong><small>Électronique</small></button>
+              <button class="student-mini" data-view="explore"><span class="avatar avatar-rose">LM</span><strong>Linda M.</strong><small>Gestion</small></button>
+            </div>
+          </section>
+
+          <section class="home-section discover-section">
+            <div class="home-section-heading"><h2>À découvrir</h2><button class="section-link" data-view="explore">Explorer <span>→</span></button></div>
+            <div class="discovery-grid">
+              <button class="discovery-card discovery-study" data-view="explore" data-focus="tutoring">
+                <span class="discovery-art study-art"><span class="art-window"></span><span class="art-book"></span><span class="art-pencil"></span></span>
+                <span class="discovery-meta">APPRENDRE ENSEMBLE</span>
+                <strong>Un coup de main en algorithmique ?</strong>
+                <small>Découvre les étudiants qui peuvent t’aider.</small>
+              </button>
+              <button class="discovery-card discovery-project" data-view="explore">
+                <span class="discovery-art project-art"><span class="art-circle"></span><span class="art-line"></span><span class="art-diamond"></span></span>
+                <span class="discovery-meta">PROJETS & INITIATIVES</span>
+                <strong>Fais avancer une idée</strong>
+                <small>Trouve des personnes avec les mêmes ambitions.</small>
+              </button>
+            </div>
+          </section>
+
+          <section class="home-section feed-home-section">
+            <div class="home-section-heading"><h2>La vie de la communauté</h2><button class="section-link" id="feed-filter">Plus récents <span>⌄</span></button></div>
+            <section class="composer-card">
+              <span class="avatar avatar-blue">JA</span>
+              <button class="composer-trigger" data-open-composer>Partage une idée avec la communauté…</button>
+              <button class="composer-send" data-open-composer aria-label="Créer une publication">＋</button>
+            </section>
+            <div id="feed-list">
+              <article class="post-card">
+                <div class="post-head"><span class="avatar avatar-purple">MK</span><div class="post-author"><strong>Marie Kanku</strong><span>Sciences informatiques · Il y a 24 min</span></div><button class="more-button" aria-label="Plus d'options">···</button></div>
+                <p class="post-copy">On organise un groupe de révision en algorithmique cette semaine. L’objectif : comprendre les structures de données avec des exemples concrets. Qui est partant ?</p>
+                <div class="post-tags"><span>#Algorithmique</span><span>#ÉtudeEnGroupe</span></div>
+                <div class="post-actions"><button data-like>♡ <span>18</span></button><button data-comment>▢ <span>Commenter</span></button><button data-share>↗ <span>Partager</span></button></div>
+                <div class="comment-area" hidden><input placeholder="Écrire un commentaire…" aria-label="Commentaire"><button>Envoyer</button></div>
+              </article>
+              <article class="post-card">
+                <div class="post-head"><span class="avatar avatar-orange">PK</span><div class="post-author"><strong>Patrick Kasongo</strong><span>Sciences économiques · Il y a 1 h</span></div><button class="more-button" aria-label="Plus d'options">···</button></div>
+                <p class="post-copy">Petit rappel : le partage de notes et de ressources peut vraiment faire la différence. J’ai ajouté mes fiches de comptabilité dans le groupe de la promotion.</p>
+                <div class="post-actions"><button data-like>♡ <span>9</span></button><button data-comment>▢ <span>Commenter</span></button><button data-share>↗ <span>Partager</span></button></div>
+                <div class="comment-area" hidden><input placeholder="Écrire un commentaire…" aria-label="Commentaire"><button>Envoyer</button></div>
+              </article>
+            </div>
+          </section>
         </section>
 
         <section class="view" id="view-explore">
